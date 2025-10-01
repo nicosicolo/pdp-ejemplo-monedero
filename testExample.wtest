@@ -1,0 +1,38 @@
+// tpObjetos/testExample.wtest
+// tpObjetos/testExample.wtest
+import example.*
+
+describe "Tests de un plazo fijo." {
+  test "Con monto chico tengo un rendimiento." {
+    assert.equals(108, plazoFijo.rendimiento(100))
+  }
+  
+  test "Con monto grande tengo otro rendimiento." {
+    assert.equals(1150000, plazoFijo.rendimiento(1000000))
+  }
+}
+
+describe "Un fondo fima." {
+  test "Obtengo un rendimiento variable." {
+    fondoFima.generador(object {method valor() = 1.5})
+    assert.equals(150, fondoFima.rendimiento(100))
+  }
+}
+
+describe "Tests de monedero" {
+  test "No puedo ingresar un monto negativo." {
+    assert.throwsExceptionWithMessage(
+      "El monto ingresado no puede ser negativo.",
+      { monedero.ponerDinero(-3000) }
+    )
+  }
+  
+  test "No puedo retirar un monto mayor a mi dinero en cuenta." {
+    assert.throwsExceptionLike(
+      new DomainException(
+        message = "El monto a retirar no puede ser mayor a " + 50000
+      ),
+      { monedero.sacarDinero(60000) }
+    )
+  }
+}
